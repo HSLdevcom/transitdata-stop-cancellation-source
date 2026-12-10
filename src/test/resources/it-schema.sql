@@ -1,0 +1,27 @@
+-- Minimal subset of the OMM and DOI schemas: only the columns used by the queries in src/main/resources
+CREATE DATABASE OMM_Community;
+CREATE DATABASE ptDOI4_Community;
+USE OMM_Community;
+CREATE TABLE stop_deviations (stop_deviations_id BIGINT, status VARCHAR(50), valid_from DATETIME, valid_to DATETIME, bulletin_id BIGINT);
+CREATE TABLE stop_controls (stop_deviations_id BIGINT, stop_status VARCHAR(50), stop_id BIGINT);
+CREATE TABLE bulletins (bulletins_id BIGINT, valid_from DATETIME, valid_to DATETIME, affected_stop_ids VARCHAR(500), affected_route_ids VARCHAR(500), status VARCHAR(50), type VARCHAR(50), category VARCHAR(50), bulletin_template VARCHAR(50), influence_level VARCHAR(50), urgency_level VARCHAR(50), recipient_route_ids VARCHAR(500), last_modified DATETIME);
+CREATE TABLE bulletin_localized_messages (bulletins_id BIGINT, description NVARCHAR(500));
+CREATE TABLE deviation_cases (deviation_case_id BIGINT, bulletin_id BIGINT, status VARCHAR(50), type VARCHAR(50), valid_from DATETIME, valid_to DATETIME, last_modified_by VARCHAR(50), last_modified DATETIME);
+CREATE TABLE disruption_routes (disruption_routes_id BIGINT, name NVARCHAR(100), type VARCHAR(50), based_on_trip_variant_id BIGINT, start_stop_id BIGINT, end_stop_id BIGINT, status VARCHAR(50), last_modified_by VARCHAR(50), last_modified DATETIME, deviation_case_id BIGINT);
+USE ptDOI4_Community;
+EXEC('CREATE SCHEMA T');
+CREATE TABLE JourneyPattern (Id BIGINT, PointCount INT);
+CREATE TABLE PointInJourneyPattern (Id BIGINT, IsInJourneyPatternId BIGINT, IsJourneyPatternPointGid BIGINT, SequenceNumber INT);
+EXEC('CREATE VIEW doi4_PointInJourneyPattern AS SELECT * FROM PointInJourneyPattern');
+CREATE TABLE StopPoint (Gid BIGINT, Name NVARCHAR(100), IsJourneyPatternPointGid BIGINT, ExistsUptoDate DATETIME);
+CREATE TABLE JourneyPatternPoint (Gid BIGINT, Number BIGINT, ExistsUptoDate DATETIME);
+CREATE TABLE DatedVehicleJourney (Id BIGINT, OperatingDayDate DATETIME, UsesTimedJourneyPatternId BIGINT, IsBasedOnVehicleJourneyId BIGINT, IsBasedOnVehicleJourneyTemplateId BIGINT, IsReplacedById BIGINT);
+CREATE TABLE TimedJourneyPattern (Id BIGINT, IsBasedOnJourneyPatternId BIGINT);
+CREATE TABLE VehicleJourney (Id BIGINT, PlannedStartOffsetDateTime DATETIME);
+CREATE TABLE VehicleJourneyTemplate (Id BIGINT, IsWorkedOnDirectionOfLineGid BIGINT);
+CREATE TABLE T.KeyVariantValue (IsForObjectId BIGINT, IsOfKeyVariantTypeId BIGINT, StringValue NVARCHAR(100));
+CREATE TABLE KeyVariantType (Id BIGINT, IsForKeyTypeId BIGINT);
+CREATE TABLE KeyType (Id BIGINT, Name VARCHAR(50), ExtendsObjectTypeNumber INT);
+CREATE TABLE ObjectType (Number INT, Name VARCHAR(50));
+CREATE TABLE DirectionOfLine (Gid BIGINT, IsOnLineId BIGINT);
+CREATE TABLE Line (Id BIGINT, Gid BIGINT);
