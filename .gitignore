@@ -19,3 +19,4 @@ target/*
 *.temp
 /.settings/
 /.project
+dependency-reduced-pom.xml
